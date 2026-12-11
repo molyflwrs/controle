@@ -1,0 +1,3 @@
+import './globals.css';import Link from 'next/link';
+export const metadata={title:'Controle de Carregamentos',description:'Gestão de carregamentos e lotes'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR"><body><header><strong>Controle de Carregamentos</strong><nav><Link href="/dashboard">Painel</Link><Link href="/carregamentos">Histórico</Link><Link href="/carregamentos/novo">Novo carregamento</Link><Link href="/cadastros/lotes">Lotes</Link><Link href="/cadastros/clientes">Clientes</Link><Link href="/cadastros/motoristas">Motoristas</Link><Link href="/cadastros/caminhoes">Caminhões</Link><Link href="/login">Entrar</Link></nav></header><main>{children}</main></body></html>}
