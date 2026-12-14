@@ -29,11 +29,10 @@ export default function Login() {
           <img className="login-company-logo" src={logoSementesMana} alt="Sementes Maná" />
         </div>
         <div className="login-message">
-          <span>GESTÃO DE CARGAS</span>
+          <span>GESTÃO DE DESCARTES</span>
           <h1>Da semente ao destino.</h1>
           <p>Controle e organização para cada etapa da operação.</p>
         </div>
-        <small className="login-photo-credit">Imagem ilustrativa de cultivo de soja</small>
       </section>
 
       <section className="login-panel">
