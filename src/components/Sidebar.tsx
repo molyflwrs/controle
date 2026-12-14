@@ -74,7 +74,7 @@ export default function Sidebar() {
         title={collapsed ? 'Expandir menu' : undefined}
       >
         <span className="sidebar-logo"><img src={marcaSementes} alt="Sementes Maná" /></span>
-        {!collapsed && <span className="sidebar-brand-copy"><strong>CONTROLE</strong><small>GESTÃO DE CARGAS</small></span>}
+        {!collapsed && <span className="sidebar-brand-copy"><strong>SEMENTES MANÁ</strong><small>GESTÃO DE DESCARTES</small></span>}
       </div>
       <nav className="sidebar-nav" aria-label="Navegação principal">
         {links.map(item => {
