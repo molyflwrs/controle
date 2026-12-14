@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
+const logoSementesMana = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20250%2070%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%3E%3Cellipse%20cx%3D%2234%22%20cy%3D%2235%22%20rx%3D%2215%22%20ry%3D%2229%22%2F%3E%3Cellipse%20cx%3D%2234%22%20cy%3D%2235%22%20rx%3D%2224%22%20ry%3D%2229%22%2F%3E%3Cpath%20d%3D%22M34%206C8%2017%208%2053%2034%2064M34%206c26%2011%2026%2047%200%2058%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2275%22%20y%3D%2253%22%20fill%3D%22%23fff%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2249%22%3EMan%C3%A1%3C%2Ftext%3E%3Ctext%20x%3D%22151%22%20y%3D%2217%22%20fill%3D%22%23fff%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2212%22%3ESementes%3C%2Ftext%3E%3C%2Fsvg%3E";
+
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
