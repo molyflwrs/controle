@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
 
 const links = [
   { href: '/dashboard', label: 'Painel', icon: 'grid' },
@@ -32,7 +34,26 @@ function Icon({ name }: { name: string }) {
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setSignedIn(!!session));
+    return () => subscription.unsubscribe();
+  }, []);
+
+  async function handleSignOut() {
+    const { error } = await createClient().auth.signOut();
+    if (!error) {
+      setSignedIn(false);
+      setMobileOpen(false);
+      router.replace('/login');
+      router.refresh();
+    }
+  }
   const [mobileOpen, setMobileOpen] = useState(false);
 
   if (pathname === '/login') return null;
@@ -61,7 +82,17 @@ export default function Sidebar() {
           </Link>;
         })}
       </nav>
-      <div className="sidebar-footer"><Link href="/login" title={collapsed ? 'Entrar' : undefined} onClick={() => { setCollapsed(true); setMobileOpen(false); }}><span className="sidebar-icon"><Icon name="login"/></span><span className="sidebar-label">Entrar</span></Link></div>
+      <div className="sidebar-footer">
+        {signedIn ? (
+          <button type="button" title={collapsed ? 'Sair' : undefined} onClick={handleSignOut}>
+            <span className="sidebar-icon"><Icon name="login"/></span><span className="sidebar-label">Sair</span>
+          </button>
+        ) : (
+          <Link href="/login" title={collapsed ? 'Entrar' : undefined} onClick={() => { setCollapsed(true); setMobileOpen(false); }}>
+            <span className="sidebar-icon"><Icon name="login"/></span><span className="sidebar-label">Entrar</span>
+          </Link>
+        )}
+      </div>
     </aside>
   </>;
 }
