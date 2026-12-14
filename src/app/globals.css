@@ -105,3 +105,10 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
  .sidebar-collapse:hover{background:rgba(255,255,255,.18);color:#fff}
  .sidebar.is-collapsed .sidebar-brand{justify-content:flex-start}
 }
+
+
+/* Botão de recolher no mesmo padrão arredondado das abas */
+.sidebar-collapse{right:12px;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.09);color:#e6efe9;box-shadow:none}
+.sidebar-collapse:hover{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.sidebar.is-collapsed .sidebar-collapse{right:12px}
+@media(max-width:850px){.sidebar-collapse{right:12px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}}
