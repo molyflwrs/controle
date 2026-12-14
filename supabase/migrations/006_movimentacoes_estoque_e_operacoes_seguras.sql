@@ -26,6 +26,7 @@ CREATE POLICY movimentacoes_estoque_admin_read
 
 -- Não conceder INSERT/UPDATE/DELETE direto a usuários autenticados.
 REVOKE ALL ON public.movimentacoes_estoque FROM anon, authenticated;
+GRANT SELECT ON public.movimentacoes_estoque TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.registrar_carregamento(
   p_data date,
