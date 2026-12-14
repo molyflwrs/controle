@@ -124,3 +124,9 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
 /* Estado selecionado discreto: somente o ícone muda de cor */
 .sidebar-nav a.active{background:transparent;color:#c7d9cf;box-shadow:none}
 .sidebar-nav a.active .sidebar-icon{color:#e0c37f}
+
+
+/* Alinha o botão de recolher ao centro vertical do cabeçalho da marca */
+.sidebar-collapse{top:22px;right:-13px}
+.sidebar.is-collapsed .sidebar-collapse{top:22px;right:-13px}
+@media(max-width:850px){.sidebar-collapse{top:22px;right:-13px}}
