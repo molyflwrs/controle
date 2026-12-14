@@ -16,3 +16,6 @@ input[type=number]{font-variant-numeric:tabular-nums;font-weight:650}
 input[type=number]::placeholder{font-weight:450;color:#a0ada5}
 input[type=number]:focus{background:#fcfffd}
 @media(max-width:600px){.stat-card strong{font-size:29px}}
+
+/* Centraliza verticalmente os ícones de busca */
+.search-field span{top:50%;transform:translateY(-50%);height:22px;display:grid;place-items:center;line-height:1;pointer-events:none}
