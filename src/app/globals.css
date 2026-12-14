@@ -112,3 +112,10 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
 .sidebar-collapse:hover{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
 .sidebar.is-collapsed .sidebar-collapse{right:12px}
 @media(max-width:850px){.sidebar-collapse{right:12px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}}
+
+
+/* Botão arredondado mantendo posição e cores da versão anterior */
+.sidebar-collapse{top:91px;right:-13px;width:34px;height:34px;border:1px solid #dce7df;border-radius:10px;background:#fff;color:#315e4b;box-shadow:2px 2px 8px rgba(20,50,36,.08)}
+.sidebar-collapse:hover{background:#f1f6f2;color:#174b39;box-shadow:2px 2px 9px rgba(20,50,36,.12)}
+.sidebar.is-collapsed .sidebar-collapse{right:-13px}
+@media(max-width:850px){.sidebar-collapse{top:91px;right:-13px;width:34px;height:34px;border:1px solid #dce7df;border-radius:10px;background:#fff;color:#315e4b;box-shadow:2px 2px 8px rgba(20,50,36,.08)}}
