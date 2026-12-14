@@ -235,3 +235,6 @@ body:has(.login-screen) .app-content main{max-width:none;width:100%;margin:0;pad
 /* Marca Sementes Maná no cabeçalho da barra lateral */
 .sidebar-logo{background:#fff!important;padding:3px;display:grid;place-items:center;overflow:hidden}
 .sidebar-logo img{display:block;width:100%;height:100%;object-fit:contain}
+
+.sidebar-logo{background:transparent!important;padding:0!important;overflow:hidden}
+.sidebar-logo img{width:100%;height:100%;object-fit:cover;object-position:left center;border-radius:0}
