@@ -21,12 +21,13 @@ input[type=number]:focus{background:#fcfffd}
 .search-field span{top:50%;transform:translateY(-50%);height:22px;display:grid;place-items:center;line-height:1;pointer-events:none}
 
 /* Carrossel horizontal de indicadores administrativos */
-.insights-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
+.insights-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
+.insights-track::-webkit-scrollbar{display:none}
 .insight-card{flex:0 0 min(280px,82vw);min-height:158px;padding:20px;border:1px solid #dfeae2;border-radius:15px;background:linear-gradient(145deg,#fff,#f4f9f5);box-shadow:0 5px 16px rgba(21,75,52,.055);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
 .insight-card>span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .insight-card>strong{font-family:Manrope,sans-serif;font-size:23px;line-height:1.25;color:var(--brand-dark);overflow-wrap:anywhere}
 .insight-card>small{font-size:12px;color:var(--muted)}
-.swipe-hint{font-size:11px;color:var(--muted);white-space:nowrap}
+.swipe-hint{display:none}
 .insight-volume{flex-basis:min(380px,88vw)}
 .cultivar-breakdown{display:grid;gap:7px;margin-top:5px}
 .cultivar-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding-top:7px;border-top:1px solid #e6eee8;font-size:11px}
