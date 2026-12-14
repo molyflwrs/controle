@@ -8,7 +8,7 @@ export default async function AuditoriaPage(){
  const {data:{user}}=await s.auth.getUser();
  if(!user) redirect('/login');
  const {data:perfil}=await s.from('profiles').select('role,ativo').eq('id',user.id).single();
- if(perfil?.role!=='admin'||!perfil.ativo) redirect('/carregamentos');
+ if(!perfil || perfil.role!=='admin' || !perfil.ativo) redirect('/carregamentos');
  const {data:execucoes,error}=await s.from('execucoes_auditoria').select('*').order('executado_em',{ascending:false}).limit(20);
  const ultima=execucoes?.[0];
  const resultados=(ultima?.resultado??[]) as Resultado[];
