@@ -4,7 +4,7 @@ import {createClient} from '@/lib/supabase/client';
 type Veiculo={id:string;placa:string;ativo:boolean};
 export default function Veiculos(){
  const s=createClient();const [rows,setRows]=useState<Veiculo[]>([]),[placa,setPlaca]=useState(''),[msg,setMsg]=useState(''),[loading,setLoading]=useState(true),[busca,setBusca]=useState('');
- async function load(){setLoading(true);const {data,error}=await s.from('caminhoes').select('id,placa,ativo').order('placa');if(error)setMsg(error.message);else setRows((data??[]) as Caminhao[]);setLoading(false)}
+ async function load(){setLoading(true);const {data,error}=await s.from('caminhoes').select('id,placa,ativo').order('placa');if(error)setMsg(error.message);else setRows((data??[]) as Veiculo[]);setLoading(false)}
  useEffect(()=>{load()},[]);
  async function add(e:React.FormEvent){e.preventDefault();setMsg('');const {error}=await s.from('caminhoes').insert({placa:placa.trim().toUpperCase()});if(error){setMsg(error.message);return}setPlaca('');setMsg('Veículo cadastrado com sucesso.');load()}
  const filtrados=useMemo(()=>rows.filter(x=>x.placa.toLowerCase().includes(busca.toLowerCase())),[rows,busca]);
