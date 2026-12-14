@@ -136,3 +136,9 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
 .sidebar-collapse{top:60px;right:-13px}
 .sidebar.is-collapsed .sidebar-collapse{top:60px;right:-13px}
 @media(max-width:850px){.sidebar-collapse{top:60px;right:-13px}}
+
+
+/* Posicionamento final: centro do botão no encontro da borda lateral com a divisória */
+.sidebar-collapse{top:61px;right:-17px}
+.sidebar.is-collapsed .sidebar-collapse{top:61px;right:-17px}
+@media(max-width:850px){.sidebar-collapse{top:61px;right:-17px}}
