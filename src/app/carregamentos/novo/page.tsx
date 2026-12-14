@@ -53,14 +53,14 @@ export default function Novo(){
   if(!error&&data){criados.push(data.id);return data.id;}
   const {data:repetido}=await s.from('caminhoes').select('id,placa').ilike('placa',valor).limit(1).maybeSingle();
   if(repetido)return repetido.id;
-  throw new Error(error?.message||'Não foi possível cadastrar o caminhão.');
+  throw new Error(error?.message||'Não foi possível cadastrar o carreta.');
  }
 
  async function save(){
   if(salvando)return;
   setMsg('');
   const nomeCliente=cliente.trim(),nomeMotorista=mot.trim(),placa=cam.trim().toUpperCase();
-  if(!nomeCliente||!nomeMotorista||!placa){setMsg('Informe cliente, motorista e placa do caminhão.');return;}
+  if(!nomeCliente||!nomeMotorista||!placa){setMsg('Informe cliente, motorista e placa do carreta.');return;}
   if(itens.some(i=>!i.lote_id||!i.quantidade||Number(i.quantidade)<1)){setMsg('Confira os lotes e as quantidades informadas.');return;}
   const {data:{user}}=await s.auth.getUser();if(!user){setMsg('Faça login.');return;}
   setSalvando(true);const criados:{clientes:string[];motoristas:string[];caminhoes:string[]}={clientes:[],motoristas:[],caminhoes:[]};
@@ -90,7 +90,7 @@ export default function Novo(){
   <section className="panel"><div className="panel-heading"><div><h2>Dados do carregamento</h2><p>Digite para localizar um cadastro ou informe um novo dado.</p></div><span className="panel-icon">01</span></div>
    <div className="form-grid">
     <label>Data<input type="date" value={data} onChange={e=>setData(e.target.value)}/></label>
-    <label>Caminhão (placa)<input list="op-caminhoes" value={cam} onChange={e=>setCam(e.target.value.toUpperCase())} placeholder="Selecione ou digite a placa"/><datalist id="op-caminhoes">{caminhoes.map(x=><option key={x.id} value={x.placa}/>)}</datalist></label>
+    <label>Carreta (placa)<input list="op-caminhoes" value={cam} onChange={e=>setCam(e.target.value.toUpperCase())} placeholder="Selecione ou digite a placa"/><datalist id="op-caminhoes">{caminhoes.map(x=><option key={x.id} value={x.placa}/>)}</datalist></label>
     <label>Motorista<input list="op-motoristas" value={mot} onChange={e=>setMot(e.target.value)} placeholder="Selecione ou digite o nome"/><datalist id="op-motoristas">{motoristas.map(x=><option key={x.id} value={x.nome}/>)}</datalist></label>
     <label>Cliente<input list="op-clientes" value={cliente} onChange={e=>setCliente(e.target.value)} placeholder="Selecione ou digite o nome"/><datalist id="op-clientes">{clientes.map(x=><option key={x.id} value={x.nome}/>)}</datalist></label>
    </div>
