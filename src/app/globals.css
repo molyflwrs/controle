@@ -75,3 +75,33 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
  .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:39;background:#10251d80;border:0;border-radius:0;padding:0}
 }
 @media(max-width:600px){.app-content main{margin:74px auto 0;padding:0 13px 42px}}
+
+
+/* Refinamento do menu: menos ornamento, ícones consistentes e recolhimento discreto */
+.sidebar{background:#123b30;box-shadow:3px 0 18px rgba(15,48,36,.07);border-right:1px solid rgba(255,255,255,.08)}
+.sidebar-brand{height:70px;padding-bottom:18px}
+.sidebar-logo{width:39px;height:39px;flex-basis:39px;border-radius:11px;background:#d7b66f;box-shadow:none;font-size:21px}
+.sidebar-brand-copy strong{font-size:15px;letter-spacing:.075em}
+.sidebar-brand-copy small{font-size:8px;letter-spacing:.11em;color:#a9c5b6}
+.sidebar-collapse{position:absolute;top:91px;right:-13px;z-index:2;width:26px;height:38px;margin:0;padding:0;border:1px solid #dce7df;border-radius:0 9px 9px 0;background:#fff;color:#315e4b;box-shadow:2px 2px 8px rgba(20,50,36,.08);display:grid;place-items:center}
+.sidebar-collapse:hover{background:#f1f6f2;color:#174b39;box-shadow:2px 2px 9px rgba(20,50,36,.12)}
+.collapse-arrow{display:grid;place-items:center;transition:transform .2s ease}
+.collapse-arrow.reversed{transform:rotate(180deg)}
+.sidebar.is-collapsed .sidebar-collapse{right:-13px;align-self:auto}
+.sidebar-nav{gap:4px;padding-top:13px}
+.sidebar-nav a,.sidebar-footer a{min-height:44px;gap:12px;padding:0 12px;border-radius:8px;color:#c7d9cf;font-size:13px;font-weight:550}
+.sidebar-icon{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;color:#b8cfc1;font-size:inherit}
+.sidebar-nav a:hover,.sidebar-footer a:hover{background:rgba(255,255,255,.075);color:#fff}
+.sidebar-nav a:hover .sidebar-icon,.sidebar-footer a:hover .sidebar-icon{color:#fff}
+.sidebar-nav a.active{background:rgba(255,255,255,.11);color:#fff;box-shadow:inset 2px 0 #d7b66f}
+.sidebar-nav a.active .sidebar-icon{color:#e0c37f}
+.sidebar-footer{border-top:1px solid rgba(255,255,255,.12)}
+.sidebar.is-collapsed .sidebar-brand{justify-content:flex-start;padding-left:7px}
+.sidebar.is-collapsed .sidebar-nav a,.sidebar.is-collapsed .sidebar-footer a{border-radius:9px}
+.sidebar.is-collapsed .sidebar-icon{width:100%;flex-basis:100%}
+.mobile-menu-toggle{border-radius:10px;box-shadow:0 3px 12px rgba(18,59,48,.18)}
+@media(max-width:850px){
+ .sidebar-collapse{right:12px;top:91px;border-radius:8px;width:32px;height:32px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff;box-shadow:none}
+ .sidebar-collapse:hover{background:rgba(255,255,255,.18);color:#fff}
+ .sidebar.is-collapsed .sidebar-brand{justify-content:flex-start}
+}
