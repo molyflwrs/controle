@@ -39,11 +39,19 @@ export default function Sidebar() {
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
-    supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setSignedIn(!!session));
+    const carregarPerfil = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setSignedIn(!!user);
+      if (!user) { setIsAdmin(false); return; }
+      const { data: profile } = await supabase.from('profiles').select('role,ativo').eq('id', user.id).maybeSingle();
+      setIsAdmin(!!profile?.ativo && profile.role === 'admin');
+    };
+    carregarPerfil();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => { carregarPerfil(); });
     return () => subscription.unsubscribe();
   }, []);
 
@@ -77,7 +85,7 @@ export default function Sidebar() {
         {!collapsed && <span className="sidebar-brand-copy"><strong>SEMENTES MANÁ</strong><small>GESTÃO DE DESCARTES</small></span>}
       </div>
       <nav className="sidebar-nav" aria-label="Navegação principal">
-        {links.map(item => {
+        {links.filter(item => item.href !== '/dashboard' || isAdmin).map(item => {
           const active = pathname === item.href || (item.href === '/carregamentos' && pathname.startsWith('/carregamentos/') && pathname !== '/carregamentos/novo') || (item.href !== '/dashboard' && item.href !== '/carregamentos' && pathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} className={active ? 'active' : ''} title={collapsed ? item.label : undefined} onClick={() => { setCollapsed(true); setMobileOpen(false); }}>
             <span className="sidebar-icon"><Icon name={item.icon}/></span><span className="sidebar-label">{item.label}</span>
