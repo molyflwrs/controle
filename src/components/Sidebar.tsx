@@ -32,6 +32,8 @@ function Icon({ name }: { name: string }) {
   return <svg {...common}>{paths[name] || paths.grid}</svg>;
 }
 
+const marcaSementes = "data:image/png;base64,DATA";
+
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -71,7 +73,7 @@ export default function Sidebar() {
         aria-label={collapsed ? 'Expandir menu' : undefined}
         title={collapsed ? 'Expandir menu' : undefined}
       >
-        <span className="sidebar-logo">C</span>
+        <span className="sidebar-logo"><img src={marcaSementes} alt="Sementes Maná" /></span>
         {!collapsed && <span className="sidebar-brand-copy"><strong>CONTROLE</strong><small>GESTÃO DE CARGAS</small></span>}
       </div>
       <nav className="sidebar-nav" aria-label="Navegação principal">
