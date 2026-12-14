@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {createClient} from '@/lib/supabase/server';
-const fmt=(v:number)=>v.toLocaleString('pt-BR',{minimumFractionDigits:3,maximumFractionDigits:3});
+const fmt=(v:number)=>Math.round(v).toLocaleString('pt-BR');
 type Item={cultivar_snapshot:string|null;categoria_snapshot:string|null;quantidade:number|null;peso_total_kg:number|null};
 type Cliente={nome:string}|null;
 type Carga={clientes:Cliente;itens_carregamento:Item[]|null};
