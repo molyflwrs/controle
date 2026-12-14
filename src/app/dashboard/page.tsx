@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {redirect} from 'next/navigation';
 import {createClient} from '@/lib/supabase/server';
 const fmt=(v:number)=>Math.round(v).toLocaleString('pt-BR');
 type Item={cultivar_snapshot:string|null;categoria_snapshot:string|null;quantidade:number|null;peso_total_kg:number|null};
@@ -19,6 +20,7 @@ export default async function Dashboard(){
   s.from('profiles').select('role,permissoes,ativo').eq('id',user.id).single(),
   s.from('carregamentos').select('clientes(nome),itens_carregamento(cultivar_snapshot,categoria_snapshot,quantidade,peso_total_kg)').eq('status','ativo')
  ]);
+ if(profile?.role!=='admin'||!profile?.ativo) redirect('/carregamentos');
  const bags=lotes?.reduce((a,x)=>a+(x.saldo_bags??0),0)??0;
  const podeVerIndicadores=!!profile?.ativo&&(profile.role==='admin'||profile.permissoes?.indicadores===true);
  const allItems:Item[]=(cargas??[]).flatMap((c:any)=>c.itens_carregamento??[]);
