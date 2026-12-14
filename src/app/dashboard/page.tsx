@@ -17,7 +17,7 @@ export default async function Dashboard(){
   s.from('lotes').select('saldo_bags'),
   s.from('carregamentos').select('id,data,created_at,clientes(nome),caminhoes(placa),motoristas(nome),itens_carregamento(lote_codigo_snapshot,quantidade,peso_total_kg)').order('created_at',{ascending:false}).limit(8),
   s.from('profiles').select('role,permissoes,ativo').eq('id',user.id).single(),
-  s.from('carregamentos').select('clientes(nome),itens_carregamento(cultivar_snapshot,categoria_snapshot,quantidade,peso_total_kg)')
+  s.from('carregamentos').select('clientes(nome),itens_carregamento(cultivar_snapshot,categoria_snapshot,quantidade,peso_total_kg)').eq('status','ativo')
  ]);
  const bags=lotes?.reduce((a,x)=>a+(x.saldo_bags??0),0)??0;
  const podeVerIndicadores=!!profile?.ativo&&(profile.role==='admin'||profile.permissoes?.indicadores===true);
