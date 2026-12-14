@@ -39,22 +39,27 @@ export default function Sidebar() {
     <button className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}>{mobileOpen ? '×' : '☰'}</button>
     {mobileOpen && <button className="sidebar-backdrop" aria-label="Fechar menu" onClick={() => setMobileOpen(false)} />}
     <aside className={`sidebar ${collapsed ? 'is-collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
-      <div className="sidebar-brand">
+      <div
+        className="sidebar-brand"
+        onClick={() => collapsed && setCollapsed(false)}
+        role={collapsed ? 'button' : undefined}
+        tabIndex={collapsed ? 0 : undefined}
+        onKeyDown={e => { if (collapsed && (e.key === 'Enter' || e.key === ' ')) setCollapsed(false); }}
+        aria-label={collapsed ? 'Expandir menu' : undefined}
+        title={collapsed ? 'Expandir menu' : undefined}
+      >
         <span className="sidebar-logo">C</span>
         {!collapsed && <span className="sidebar-brand-copy"><strong>CONTROLE</strong><small>GESTÃO DE CARGAS</small></span>}
       </div>
-      <button className="sidebar-collapse" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Expandir menu' : 'Minimizar menu'} title={collapsed ? 'Expandir menu' : 'Minimizar menu'}>
-        <span className={collapsed ? 'collapse-arrow reversed' : 'collapse-arrow'}><Icon name="chevron"/></span>
-      </button>
       <nav className="sidebar-nav" aria-label="Navegação principal">
         {links.map(item => {
           const active = pathname === item.href || (item.href === '/carregamentos' && pathname.startsWith('/carregamentos/') && pathname !== '/carregamentos/novo') || (item.href !== '/dashboard' && item.href !== '/carregamentos' && pathname.startsWith(item.href + '/'));
-          return <Link key={item.href} href={item.href} className={active ? 'active' : ''} title={collapsed ? item.label : undefined} onClick={() => setMobileOpen(false)}>
+          return <Link key={item.href} href={item.href} className={active ? 'active' : ''} title={collapsed ? item.label : undefined} onClick={() => { setCollapsed(true); setMobileOpen(false); }}>
             <span className="sidebar-icon"><Icon name={item.icon}/></span><span className="sidebar-label">{item.label}</span>
           </Link>;
         })}
       </nav>
-      <div className="sidebar-footer"><Link href="/login" title={collapsed ? 'Entrar' : undefined} onClick={() => setMobileOpen(false)}><span className="sidebar-icon"><Icon name="login"/></span><span className="sidebar-label">Entrar</span></Link></div>
+      <div className="sidebar-footer"><Link href="/login" title={collapsed ? 'Entrar' : undefined} onClick={() => { setCollapsed(true); setMobileOpen(false); }}><span className="sidebar-icon"><Icon name="login"/></span><span className="sidebar-label">Entrar</span></Link></div>
     </aside>
   </>;
 }
