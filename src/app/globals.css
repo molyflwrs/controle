@@ -243,3 +243,10 @@ body:has(.login-screen) .app-content main{max-width:none;width:100%;margin:0;pad
 /* Exibe a marca inteira no espaço do cabeçalho, sem cortes */
 .sidebar-logo{background:transparent!important;padding:0!important;overflow:visible!important}
 .sidebar-logo img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center!important;border-radius:0}
+
+
+/* Mantém a chamada da tela de login na posição intermediária mesmo sem o crédito da imagem */
+@media(min-width:851px){
+  .login-visual{justify-content:flex-start}
+  .login-message{margin:clamp(130px,20vh,190px) 0 0}
+}
