@@ -33,3 +33,45 @@ input[type=number]:focus{background:#fcfffd}
 .cultivar-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding-top:7px;border-top:1px solid #e6eee8;font-size:11px}
 .cultivar-breakdown>div span{color:var(--muted);overflow-wrap:anywhere}
 .cultivar-breakdown>div b{white-space:nowrap;color:var(--brand-dark)}
+
+
+/* Menu lateral recolhível com marca sempre visível */
+body{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:40;width:258px;display:flex;flex-direction:column;padding:22px 15px 18px;background:linear-gradient(180deg,#123f32 0%,#0d3329 100%);color:#fff;border-right:1px solid #ffffff12;box-shadow:8px 0 28px rgba(10,45,33,.09);transition:width .22s ease}
+.sidebar.is-collapsed{width:82px;padding-left:12px;padding-right:12px}
+.sidebar-brand{height:62px;display:flex;align-items:center;gap:11px;padding:0 7px 17px;border-bottom:1px solid #ffffff1c;min-width:0}
+.sidebar-logo{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#e2c27c,#b88739);color:#173e31;font:800 23px Manrope,sans-serif;box-shadow:0 5px 14px #0002}
+.sidebar-brand-copy{display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+.sidebar-brand-copy strong{font:800 16px Manrope,sans-serif;letter-spacing:.08em}
+.sidebar-brand-copy small{font-size:9px;letter-spacing:.13em;color:#c1d6ca;font-weight:700;margin-top:2px}
+.sidebar.is-collapsed .sidebar-brand{justify-content:center;padding-left:0;padding-right:0}
+.sidebar-collapse{align-self:flex-end;margin:14px 0 12px;width:30px;height:30px;padding:0;border:1px solid #ffffff25;border-radius:9px;background:#ffffff10;color:#e6f1e9;box-shadow:none;font-size:20px}
+.sidebar-collapse:hover{background:#ffffff20}
+.sidebar.is-collapsed .sidebar-collapse{align-self:center}
+.sidebar-nav{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overflow-x:hidden}
+.sidebar-nav a,.sidebar-footer a{min-height:46px;display:flex;align-items:center;gap:13px;padding:0 13px;border-radius:11px;color:#d2e3d8;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap;transition:background .16s,color .16s}
+.sidebar-nav a:hover,.sidebar-footer a:hover{background:#ffffff12;color:#fff}
+.sidebar-nav a.active{background:linear-gradient(100deg,#d7b46b24,#ffffff12);color:#fff;box-shadow:inset 3px 0 #d9b66e}
+.sidebar-icon{width:22px;flex:0 0 22px;text-align:center;font-size:20px;line-height:1;color:#e0c17d}
+.sidebar-label{overflow:hidden;text-overflow:ellipsis}
+.sidebar.is-collapsed .sidebar-nav a,.sidebar.is-collapsed .sidebar-footer a{justify-content:center;padding:0}
+.sidebar.is-collapsed .sidebar-label{display:none}
+.sidebar-footer{margin-top:auto;padding-top:14px;border-top:1px solid #ffffff1c}
+.app-content{min-height:100vh;margin-left:258px;transition:margin-left .22s ease}
+body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
+.app-content main{max-width:1320px;margin:38px auto;padding:0 30px 72px}
+.mobile-menu-toggle,.sidebar-backdrop{display:none}
+@media(max-width:850px){
+ .sidebar{width:258px;transform:translateX(-105%);transition:transform .22s ease}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .sidebar.is-collapsed{width:258px;padding:22px 15px 18px}
+ .sidebar.is-collapsed .sidebar-brand{justify-content:flex-start;padding-left:7px;padding-right:7px}
+ .sidebar.is-collapsed .sidebar-brand-copy,.sidebar.is-collapsed .sidebar-label{display:flex}
+ .sidebar.is-collapsed .sidebar-nav a,.sidebar.is-collapsed .sidebar-footer a{justify-content:flex-start;padding:0 13px}
+ .sidebar.is-collapsed .sidebar-collapse{align-self:flex-end}
+ .app-content,body:has(.sidebar.is-collapsed) .app-content{margin-left:0}
+ .app-content main{margin:30px auto;padding:0 20px 60px}
+ .mobile-menu-toggle{display:grid;place-items:center;position:fixed;top:14px;left:14px;z-index:35;width:43px;height:43px;padding:0;border-radius:12px;background:#123f32;color:#fff;font-size:21px;box-shadow:0 5px 16px #123f3230}
+ .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:39;background:#10251d80;border:0;border-radius:0;padding:0}
+}
+@media(max-width:600px){.app-content main{margin:74px auto 0;padding:0 13px 42px}}
