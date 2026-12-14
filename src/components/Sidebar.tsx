@@ -13,7 +13,7 @@ const links = [
   { href: '/cadastros/lotes', label: 'Lotes', icon: 'boxes' },
   { href: '/cadastros/clientes', label: 'Clientes', icon: 'users' },
   { href: '/cadastros/motoristas', label: 'Motoristas', icon: 'user' },
-  { href: '/cadastros/caminhoes', label: 'Caminhões', icon: 'truck' },
+  { href: '/cadastros/caminhoes', label: 'Veículos', icon: 'truck' },
 ];
 
 function Icon({ name }: { name: string }) {
