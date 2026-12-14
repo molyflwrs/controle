@@ -119,3 +119,8 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
 .sidebar-collapse:hover{background:#f1f6f2;color:#174b39;box-shadow:2px 2px 9px rgba(20,50,36,.12)}
 .sidebar.is-collapsed .sidebar-collapse{right:-13px}
 @media(max-width:850px){.sidebar-collapse{top:91px;right:-13px;width:34px;height:34px;border:1px solid #dce7df;border-radius:10px;background:#fff;color:#315e4b;box-shadow:2px 2px 8px rgba(20,50,36,.08)}}
+
+
+/* Estado selecionado discreto: somente o ícone muda de cor */
+.sidebar-nav a.active{background:transparent;color:#c7d9cf;box-shadow:none}
+.sidebar-nav a.active .sidebar-icon{color:#e0c37f}
