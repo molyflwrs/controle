@@ -130,3 +130,9 @@ body:has(.sidebar.is-collapsed) .app-content{margin-left:82px}
 .sidebar-collapse{top:22px;right:-13px}
 .sidebar.is-collapsed .sidebar-collapse{top:22px;right:-13px}
 @media(max-width:850px){.sidebar-collapse{top:22px;right:-13px}}
+
+
+/* Botão centrado exatamente sobre a linha divisória abaixo da marca */
+.sidebar-collapse{top:60px;right:-13px}
+.sidebar.is-collapsed .sidebar-collapse{top:60px;right:-13px}
+@media(max-width:850px){.sidebar-collapse{top:60px;right:-13px}}
