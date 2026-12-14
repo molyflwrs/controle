@@ -37,7 +37,6 @@ export default function Login() {
 
       <section className="login-panel">
         <div className="login-form-wrap">
-          <img className="login-mobile-logo" src={logoSementesMana} alt="Sementes Maná" />
           <span className="login-eyebrow">ÁREA RESTRITA</span>
           <h2>Acessar sistema</h2>
           <p className="login-intro">Entre com suas credenciais para continuar.</p>
