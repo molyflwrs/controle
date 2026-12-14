@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/client';
 
 const links = [
   { href: '/dashboard', label: 'Painel', icon: 'grid' },
+  { href: '/auditoria', label: 'Auditoria', icon: 'shield' },
   { href: '/carregamentos', label: 'Histórico', icon: 'history' },
   { href: '/carregamentos/novo', label: 'Novo carregamento', icon: 'plus' },
   { href: '/cadastros/lotes', label: 'Lotes', icon: 'boxes' },
@@ -85,7 +86,7 @@ export default function Sidebar() {
         {!collapsed && <span className="sidebar-brand-copy"><strong>SEMENTES MANÁ</strong><small>GESTÃO DE DESCARTES</small></span>}
       </div>
       <nav className="sidebar-nav" aria-label="Navegação principal">
-        {links.filter(item => item.href !== '/dashboard' || isAdmin).map(item => {
+        {links.filter(item => (item.href !== '/dashboard' || isAdmin) && (item.href !== '/auditoria' || isAdmin)).map(item => {
           const active = pathname === item.href || (item.href === '/carregamentos' && pathname.startsWith('/carregamentos/') && pathname !== '/carregamentos/novo') || (item.href !== '/dashboard' && item.href !== '/carregamentos' && pathname.startsWith(item.href + '/'));
           return <Link key={item.href} href={item.href} className={active ? 'active' : ''} title={collapsed ? item.label : undefined} onClick={() => { setCollapsed(true); setMobileOpen(false); }}>
             <span className="sidebar-icon"><Icon name={item.icon}/></span><span className="sidebar-label">{item.label}</span>
