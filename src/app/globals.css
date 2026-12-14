@@ -238,3 +238,8 @@ body:has(.login-screen) .app-content main{max-width:none;width:100%;margin:0;pad
 
 .sidebar-logo{background:transparent!important;padding:0!important;overflow:hidden}
 .sidebar-logo img{width:100%;height:100%;object-fit:cover;object-position:left center;border-radius:0}
+
+
+/* Exibe a marca inteira no espaço do cabeçalho, sem cortes */
+.sidebar-logo{background:transparent!important;padding:0!important;overflow:visible!important}
+.sidebar-logo img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center!important;border-radius:0}
