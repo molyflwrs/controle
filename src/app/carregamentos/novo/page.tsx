@@ -4,14 +4,14 @@ import {createClient} from '@/lib/supabase/client';
 
 type O={id:string;nome?:string;placa?:string};
 type L={id:string;codigo:string;saldo_bags:number;peso_por_bag:number};
-type I={lote_id:string;quantidade:string;sobra_kg:string};
+type I={lote_id:string;lote_codigo:string;quantidade:string;sobra_kg:string};
 
 export default function Novo(){
  const s=createClient();
  const [clientes,C]=useState<O[]>([]),[caminhoes,T]=useState<O[]>([]),[motoristas,M]=useState<O[]>([]),[lotes,Ls]=useState<L[]>([]);
  const [cliente,setCliente]=useState(''),[cam,setCam]=useState(''),[mot,setMot]=useState('');
  const [data,setData]=useState(new Date().toISOString().slice(0,10));
- const [itens,setItens]=useState<I[]>([{lote_id:'',quantidade:'',sobra_kg:''}]);
+ const [itens,setItens]=useState<I[]>([{lote_id:'',lote_codigo:'',quantidade:'',sobra_kg:''}]);
  const [msg,setMsg]=useState(''),[salvando,setSalvando]=useState(false);
 
  useEffect(()=>{(async()=>{
@@ -61,7 +61,7 @@ export default function Novo(){
   setMsg('');
   const nomeCliente=cliente.trim(),nomeMotorista=mot.trim(),placa=cam.trim().toUpperCase();
   if(!nomeCliente||!nomeMotorista||!placa){setMsg('Informe cliente, motorista e placa do carreta.');return;}
-  if(itens.some(i=>!i.lote_id||!i.quantidade||Number(i.quantidade)<1)){setMsg('Confira os lotes e as quantidades informadas.');return;}
+  const itensResolvidos=itens.map(i=>({...i,lote:lotes.find(l=>l.id===i.lote_id)||lotes.find(l=>l.codigo.trim().toLocaleLowerCase('pt-BR')===i.lote_codigo.trim().toLocaleLowerCase('pt-BR'))}));\n  if(itensResolvidos.some(i=>!i.lote||!i.quantidade||Number(i.quantidade)<1)){setMsg('Informe um código de lote válido e confira as quantidades.');return;}\n  if(itensResolvidos.some(i=>i.lote&&Number(i.quantidade)>i.lote.saldo_bags)){setMsg('A quantidade informada ultrapassa o saldo disponível de um dos lotes.');return;}
   const {data:{user}}=await s.auth.getUser();if(!user){setMsg('Faça login.');return;}
   setSalvando(true);const criados:{clientes:string[];motoristas:string[];caminhoes:string[]}={clientes:[],motoristas:[],caminhoes:[]};
   try{
@@ -70,7 +70,7 @@ export default function Novo(){
    ]);
    const {data:id,error}=await s.rpc('registrar_carregamento',{
     p_data:data,p_caminhao_id:caminhaoId,p_motorista_id:motoristaId,p_cliente_id:clienteId,
-    p_itens:itens.map(i=>({...i,quantidade:Number(i.quantidade),sobra_kg:Number(i.sobra_kg||0)}))
+    p_itens:itensResolvidos.map(i=>({lote_id:i.lote!.id,quantidade:Number(i.quantidade),sobra_kg:Number(i.sobra_kg||0)}))
    });
    if(error)throw new Error(error.message);
    location.href='/carregamentos/'+id;
@@ -96,9 +96,9 @@ export default function Novo(){
    </div>
    <p className="success-message">Se informar um nome ou placa ainda não cadastrado, ele será adicionado automaticamente ao salvar o carregamento.</p>
   </section>
-  <div className="page-heading" style={{marginTop:26}}><div><span className="eyebrow">Composição da carga</span><h2 style={{fontSize:22}}>Lotes selecionados</h2><p>Adicione um ou mais lotes e informe a quantidade de bags.</p></div></div>
-  {itens.map((i,n)=>{const l=lotes.find(x=>x.id===i.lote_id);return <section className="panel" key={n}><div className="panel-heading"><div><h2>Lote {String(n+1).padStart(2,'0')}</h2><p>Selecione o lote e informe quantidade e sobra.</p></div><span className="panel-icon">{String(n+1).padStart(2,'0')}</span></div><div className="form-grid"><label>Lote<select value={i.lote_id} onChange={e=>patch(n,{lote_id:e.target.value,quantidade:''})}><option value="">Selecione o lote</option>{lotes.map(x=><option key={x.id} value={x.id}>{x.codigo} (saldo: {x.saldo_bags} bags)</option>)}</select></label>{l&&<><label>Quantidade de bags<input type="number" min="1" max={l.saldo_bags} value={i.quantidade} placeholder="Quantidade de bags" onChange={e=>patch(n,{quantidade:e.target.value})}/></label><label>Peso por bag<input value={l.peso_por_bag+' kg'} readOnly/></label><label>Sobra adicional (kg)<input type="number" min="0" step="0.001" value={i.sobra_kg} placeholder="0, se não houver sobra" onChange={e=>patch(n,{sobra_kg:e.target.value})}/></label></>}</div>{l&&<p className="success-message">Peso deste item: <strong>{(Number(i.quantidade||0)*l.peso_por_bag+Number(i.sobra_kg||0)).toLocaleString('pt-BR')} kg</strong></p>}<button type="button" className="danger" onClick={()=>setItens(old=>old.filter((_,k)=>k!==n))} disabled={itens.length===1}>Remover lote</button></section>})}
-  <div className="row"><button type="button" className="secondary" onClick={()=>setItens(old=>[...old,{lote_id:'',quantidade:'',sobra_kg:''}])}>＋ Adicionar outro lote</button></div>
-  <section className="panel"><div className="panel-heading"><div><h2>Resumo da operação</h2><p>Confira o peso total antes de salvar.</p></div><span className="panel-icon">✓</span></div><div className="total">{total.toLocaleString('pt-BR',{minimumFractionDigits:3,maximumFractionDigits:3})} kg</div><button disabled={salvando||!cliente.trim()||!cam.trim()||!mot.trim()||itens.some(i=>!i.lote_id||!i.quantidade||Number(i.quantidade)<1)||itens.length===0||itens.some(i=>{const l=lotes.find(x=>x.id===i.lote_id);return !l||Number(i.quantidade)>l.saldo_bags})} onClick={save}>{salvando?'Salvando...':'Salvar carregamento'}</button>{msg&&<p className="error-message">{msg}</p>}</section>
+  <div className="page-heading" style={{marginTop:26}}><div><span className="eyebrow">Composição da carga</span><h2 style={{fontSize:22}}>Lotes selecionados</h2><p>Digite o código do lote para localizar automaticamente e informe a quantidade de bags.</p></div></div>
+  {itens.map((i,n)=>{const l=lotes.find(x=>x.id===i.lote_id);return <section className="panel" key={n}><div className="panel-heading"><div><h2>Lote {String(n+1).padStart(2,'0')}</h2><p>Digite o código ou escolha uma sugestão; depois informe quantidade e sobra.</p></div><span className="panel-icon">{String(n+1).padStart(2,'0')}</span></div><div className="form-grid"><label>Código do lote<input list={'op-lotes-'+n} value={i.lote_codigo} onChange={e=>{const codigo=e.target.value;const encontrado=lotes.find(x=>x.codigo.trim().toLocaleLowerCase('pt-BR')===codigo.trim().toLocaleLowerCase('pt-BR'));patch(n,{lote_codigo:codigo,lote_id:encontrado?.id||'',quantidade:encontrado?.id===i.lote_id?i.quantidade:''})}} placeholder="Digite ou selecione o código do lote"/><datalist id={'op-lotes-'+n}>{lotes.map(x=><option key={x.id} value={x.codigo}>{'Saldo: '+x.saldo_bags+' bags'}</option>)}</datalist></label>{l&&<><label>Quantidade de bags<input type="number" min="1" max={l.saldo_bags} value={i.quantidade} placeholder="Quantidade de bags" onChange={e=>patch(n,{quantidade:e.target.value})}/></label><label>Peso por bag<input value={l.peso_por_bag+' kg'} readOnly/></label><label>Sobra adicional (kg)<input type="number" min="0" step="0.001" value={i.sobra_kg} placeholder="0, se não houver sobra" onChange={e=>patch(n,{sobra_kg:e.target.value})}/></label></>}</div>{l&&<p className="success-message">Peso deste item: <strong>{(Number(i.quantidade||0)*l.peso_por_bag+Number(i.sobra_kg||0)).toLocaleString('pt-BR')} kg</strong></p>}<button type="button" className="danger" onClick={()=>setItens(old=>old.filter((_,k)=>k!==n))} disabled={itens.length===1}>Remover lote</button></section>})}
+  <div className="row"><button type="button" className="secondary" onClick={()=>setItens(old=>[...old,{lote_id:'',lote_codigo:'',quantidade:'',sobra_kg:''}])}>＋ Adicionar outro lote</button></div>
+  <section className="panel"><div className="panel-heading"><div><h2>Resumo da operação</h2><p>Confira o peso total antes de salvar.</p></div><span className="panel-icon">✓</span></div><div className="total">{total.toLocaleString('pt-BR',{minimumFractionDigits:3,maximumFractionDigits:3})} kg</div><button disabled={salvando||!cliente.trim()||!cam.trim()||!mot.trim()||itens.some(i=>(!i.lote_id&&!lotes.some(l=>l.codigo.trim().toLocaleLowerCase('pt-BR')===i.lote_codigo.trim().toLocaleLowerCase('pt-BR')))||!i.quantidade||Number(i.quantidade)<1)||itens.length===0||itens.some(i=>{const l=lotes.find(x=>x.id===i.lote_id)||lotes.find(x=>x.codigo.trim().toLocaleLowerCase('pt-BR')===i.lote_codigo.trim().toLocaleLowerCase('pt-BR'));return !l||Number(i.quantidade)>l.saldo_bags})} onClick={save}>{salvando?'Salvando...':'Salvar carregamento'}</button>{msg&&<p className="error-message">{msg}</p>}</section>
  </>
 }
