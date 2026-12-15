@@ -15,13 +15,14 @@ export default async function Dashboard(){
  if(!user)return <section className="panel"><h1>Bem-vindo</h1><p>Entre para registrar e consultar carregamentos.</p><Link className="button" href="/login">Fazer login</Link></section>;
  const [{count},{data:lotes},{data:recent,error},{data:profile},{data:cargas}]=await Promise.all([
   s.from('carregamentos').select('*',{count:'exact',head:true}),
-  s.from('lotes').select('saldo_bags'),
+  s.from('lotes').select('saldo_bags,peso_por_bag'),
   s.from('carregamentos').select('id,data,created_at,clientes(nome),caminhoes(placa),motoristas(nome),itens_carregamento(lote_codigo_snapshot,quantidade,peso_total_kg)').order('created_at',{ascending:false}).limit(8),
   s.from('profiles').select('role,permissoes,ativo').eq('id',user.id).single(),
   s.from('carregamentos').select('clientes(nome),itens_carregamento(cultivar_snapshot,categoria_snapshot,quantidade,peso_total_kg)').eq('status','ativo')
  ]);
  if(profile?.role!=='admin'||!profile?.ativo) redirect('/carregamentos');
  const bags=lotes?.reduce((a,x)=>a+(x.saldo_bags??0),0)??0;
+ const pesoEstoque=lotes?.reduce((a,x)=>a+Number(x.saldo_bags??0)*Number(x.peso_por_bag??0),0)??0;
  const podeVerIndicadores=!!profile?.ativo&&(profile.role==='admin'||profile.permissoes?.indicadores===true);
  const allItems:Item[]=(cargas??[]).flatMap((c:any)=>c.itens_carregamento??[]);
  const cultivares=ranking(allItems,'cultivar_snapshot');
@@ -34,7 +35,7 @@ export default async function Dashboard(){
  for(const item of allItems){const nome=item.cultivar_snapshot?.trim()||'Não informado';pesoPorCultivar.set(nome,(pesoPorCultivar.get(nome)||0)+Number(item.peso_total_kg||0))}
  const pesoTotal=[...pesoPorCultivar.values()].reduce((a,b)=>a+b,0);
  return <><div className="page-heading"><div><span className="eyebrow">Visão geral da operação</span><h1>Painel inicial</h1><p>Acompanhe o estoque e os carregamentos recentes.</p></div><Link className="button" href="/carregamentos/novo">＋ Novo carregamento</Link></div>
- <div className="stats-grid"><div className="stat-card"><span>Carregamentos registrados</span><strong>{count??0}</strong><small>Registros no sistema</small></div><div className="stat-card"><span>Bags disponíveis</span><strong>{bags.toLocaleString('pt-BR')}</strong><small>Saldo somado dos lotes</small></div><div className="stat-card"><span>Lotes cadastrados</span><strong>{lotes?.length??0}</strong><small>Lotes no cadastro</small></div></div>
+ <div className="stats-grid"><div className="stat-card"><span>Carregamentos registrados</span><strong>{count??0}</strong><small>Registros no sistema</small></div><div className="stat-card"><span>Bags disponíveis</span><strong>{bags.toLocaleString('pt-BR')}</strong><small>Saldo somado dos lotes</small></div><div className="stat-card"><span>Lotes cadastrados</span><strong>{lotes?.length??0}</strong><small>Lotes no cadastro</small></div><div className="stat-card"><span>Peso disponível em estoque</span><strong>{fmt(pesoEstoque)} kg</strong><small>Peso estimado das bags ainda disponíveis</small></div></div>
  {podeVerIndicadores&&<section className="panel admin-insights"><div className="panel-heading"><div><h2>Indicadores administrativos</h2><p>Deslize para o lado para explorar os dados dos carregamentos.</p></div><span className="swipe-hint">← Deslize →</span></div><div className="insights-track">
  <article className="insight-card"><span>Cultivar mais utilizada</span><strong>{cultivares[0]?.[0]??'—'}</strong><small>{cultivares[0]?cultivares[0][1].bags.toLocaleString('pt-BR')+' bags carregadas':'Sem dados de carregamento'}</small><details className="insight-more"><summary>Exibir mais</summary><div className="cultivar-breakdown">{cultivares.map(([nome,v])=><div key={nome}><span>{nome} · {v.bags.toLocaleString('pt-BR')} bags</span><b>{fmt(v.peso)} kg</b></div>)}</div></details></article>
  <article className="insight-card"><span>Categoria mais utilizada</span><strong>{categorias[0]?.[0]??'—'}</strong><small>{categorias[0]?categorias[0][1].bags.toLocaleString('pt-BR')+' bags carregadas':'Sem dados de carregamento'}</small><details className="insight-more"><summary>Exibir mais</summary><div className="cultivar-breakdown">{categorias.map(([nome,v])=><div key={nome}><span>{nome} · {v.bags.toLocaleString('pt-BR')} bags</span><b>{fmt(v.peso)} kg</b></div>)}</div></details></article>
