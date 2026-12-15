@@ -277,3 +277,5 @@ body:has(.login-screen) .app-content main{max-width:none;width:100%;margin:0;pad
 
 .stats-grid-centered{grid-template-columns:repeat(3,minmax(220px,300px));justify-content:center}
 @media(max-width:600px){.stats-grid-centered{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.insight-more .show-less{display:none}.insight-more[open] .show-more{display:none}.insight-more[open] .show-less{display:inline}
