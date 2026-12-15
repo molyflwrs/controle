@@ -263,3 +263,14 @@ body:has(.login-screen) .app-content main{max-width:none;width:100%;margin:0;pad
 .admin-insights .cultivar-breakdown>div{border-top-color:#ffffff35}
 .admin-insights .cultivar-breakdown>div span{color:#d5ead9}
 .admin-insights .cultivar-breakdown>div b{color:#fff}
+
+
+/* Filtros do histórico: pesquisa geral, cultivar e status */
+.history-search-grid{grid-template-columns:minmax(240px,1.2fr) minmax(220px,1fr) 170px;align-items:end}
+.insight-more{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.22)}
+.insight-more summary{color:#f1d99e;font-size:12px;font-weight:800;cursor:pointer}
+.insight-more[open] summary{margin-bottom:8px}
+.insight-more>div{max-width:100%;max-height:210px;overflow:auto;padding-right:3px}
+.insight-more .cultivar-breakdown>div{font-size:10px}
+@media(max-width:850px){.history-search-grid{grid-template-columns:1fr 1fr}.history-search-grid label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.history-search-grid{grid-template-columns:1fr}.history-search-grid label:first-child{grid-column:auto}}
