@@ -62,7 +62,8 @@ export default function Novo(){
   const nomeCliente=cliente.trim(),nomeMotorista=mot.trim(),placa=cam.trim().toUpperCase();
   if(!nomeCliente||!nomeMotorista||!placa){setMsg('Informe cliente, motorista e placa do carreta.');return;}
   const itensResolvidos=itens.map(i=>({...i,lote:lotes.find(l=>l.id===i.lote_id)||lotes.find(l=>l.codigo.trim().toLocaleLowerCase('pt-BR')===i.lote_codigo.trim().toLocaleLowerCase('pt-BR'))}));
-  if(itensResolvidos.some(i=>!i.lote||!i.quantidade||Number(i.quantidade)<1)){setMsg('Informe um código de lote válido e confira as quantidades.');return;}\n  if(itensResolvidos.some(i=>i.lote&&Number(i.quantidade)>i.lote.saldo_bags)){setMsg('A quantidade informada ultrapassa o saldo disponível de um dos lotes.');return;}
+  if(itensResolvidos.some(i=>!i.lote||!i.quantidade||Number(i.quantidade)<1)){setMsg('Informe um código de lote válido e confira as quantidades.');return;}
+  if(itensResolvidos.some(i=>i.lote&&Number(i.quantidade)>i.lote.saldo_bags)){setMsg('A quantidade informada ultrapassa o saldo disponível de um dos lotes.');return;}
   const {data:{user}}=await s.auth.getUser();if(!user){setMsg('Faça login.');return;}
   setSalvando(true);const criados:{clientes:string[];motoristas:string[];caminhoes:string[]}={clientes:[],motoristas:[],caminhoes:[]};
   try{
