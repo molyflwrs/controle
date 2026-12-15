@@ -274,3 +274,6 @@ body:has(.login-screen) .app-content main{max-width:none;width:100%;margin:0;pad
 .insight-more .cultivar-breakdown>div{font-size:10px}
 @media(max-width:850px){.history-search-grid{grid-template-columns:1fr 1fr}.history-search-grid label:first-child{grid-column:1/-1}}
 @media(max-width:600px){.history-search-grid{grid-template-columns:1fr}.history-search-grid label:first-child{grid-column:auto}}
+
+.stats-grid-centered{grid-template-columns:repeat(3,minmax(220px,300px));justify-content:center}
+@media(max-width:600px){.stats-grid-centered{grid-template-columns:repeat(2,minmax(0,1fr))}}
